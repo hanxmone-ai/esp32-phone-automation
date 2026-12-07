@@ -67,18 +67,18 @@ def run_step(step: dict) -> None:
     elif op == "assert_text":
         node = uia.find(text=step["text"], timeout=step.get("timeout", 5))
         if not node:
-            raise SystemExit(f'断言失败：屏幕上没有 "{step["text"]}"')
-        print(f'  ok: "{step["text"]}" 在屏幕上')
+            raise SystemExit(f'Assertion failed: "{step["text"]}" not found on screen')
+        print(f'  ok: "{step["text"]}" visible on screen')
     else:
-        raise SystemExit(f"未知 op：{op}")
+        raise SystemExit(f"Unknown op: {op}")
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("flow", help="JSON 流程文件")
+    ap.add_argument("flow", help="JSON flow file path")
     ns = ap.parse_args()
     steps = json.load(open(ns.flow, encoding="utf-8"))
-    print(f"{ns.flow}: {len(steps)} 步，设备 {os.environ.get('ADB_SERIAL', 'default')}")
+    print(f"{ns.flow}: {len(steps)} steps, device {os.environ.get('ADB_SERIAL', 'default')}")
     for i, step in enumerate(steps, 1):
         print(f"[{i}/{len(steps)}] {step.get('op')}")
         run_step(step)

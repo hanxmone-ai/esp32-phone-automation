@@ -86,7 +86,7 @@ _gpu_cache: dict = {"ts": 0.0, "data": {"ok": False, "mem": 0, "util": 0}}
 
 
 def check_gpu() -> dict:
-    """服务器 GPU 显存/利用率；SSH 结果缓存 20 秒，失败就报 0 不拖慢页面。"""
+    """Remote GPU VRAM/utilization check; SSH result cached for 20s, returns zeros on failure."""
     if _gpu_cache["ts"] and time.time() - _gpu_cache["ts"] < 20:
         return _gpu_cache["data"]
     data = {"ok": False, "mem": 0, "util": 0}
