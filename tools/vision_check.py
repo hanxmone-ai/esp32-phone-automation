@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""用 mac-brain 路由识别一张截图（复用现有 AI 中枢，不新增模型/服务）。
+"""Analyze a mobile screenshot using any OpenAI-compatible vision endpoint.
 
-  python3 scripts/phone/vision_check.py artifacts/phone/demo-wifi.png --ask "页面标题是什么？"
+  python3 tools/vision_check.py ./screen.png --ask "What is the page title?"
 """
 from __future__ import annotations
 
@@ -15,8 +15,8 @@ import urllib.request
 
 from PIL import Image
 
-BRAIN = os.environ.get("VISION_URL", "http://127.0.0.1:8420/v1/chat/completions")
-MODEL = os.environ.get("VISION_MODEL", "mac-brain")
+VISION_URL = os.environ.get("VISION_URL", "http://127.0.0.1:8420/v1/chat/completions")
+MODEL = os.environ.get("VISION_MODEL", "vision-model")
 
 
 def ask(path: str, question: str, max_side: int = 1280) -> tuple[str, float, dict]:
@@ -37,7 +37,7 @@ def ask(path: str, question: str, max_side: int = 1280) -> tuple[str, float, dic
             ],
         }],
     }
-    req = urllib.request.Request(BRAIN, data=json.dumps(body).encode(),
+    req = urllib.request.Request(VISION_URL, data=json.dumps(body).encode(),
                                  headers={"Content-Type": "application/json"})
     t0 = time.time()
     with urllib.request.urlopen(req, timeout=180) as resp:
@@ -48,7 +48,7 @@ def ask(path: str, question: str, max_side: int = 1280) -> tuple[str, float, dic
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("image")
-    ap.add_argument("--ask", default="描述这张手机截图的页面内容，并读出标题。")
+    ap.add_argument("--ask", default="Describe the screen layout and read the page title.")
     ns = ap.parse_args()
     text, secs, usage = ask(ns.image, ns.ask)
     print(f"--- {secs:.1f}s {usage}")

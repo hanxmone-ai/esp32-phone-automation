@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""本地假识图服务：没有视觉模型时也能跑通 flow / vision_check。
+"""Local mock vision server to test flow / vision_check without an external VLM.
 
   python3 tools/mock_vision.py --port 8898
   VISION_URL=http://127.0.0.1:8898/v1/chat/completions VISION_MODEL=mock \
     python3 tools/flow.py flows/check-settings.json
 
-它不分析图片，只按问题关键词返回固定答案，用于验证管线是否接通。
+Returns deterministic keyword-based mock responses without analyzing images.
 """
 from __future__ import annotations
 

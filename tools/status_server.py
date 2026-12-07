@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""聚合本机 / 服务器 / NAS / 手机 / 工作台状态，供 ESP32 OLED 轮询。
+"""Local status aggregator HTTP endpoint for ESP32 OLED hardware displays.
 
-启动：
-  python3 scripts/phone/status_server.py --port 8899
+Usage:
+  python3 tools/status_server.py --port 8899
 
-端点：
-  GET /status  -> JSON（无敏感信息，局域网只读）
+Endpoint:
+  GET /status  -> read-only JSON telemetry (LAN-only, no secrets exposed)
 
-安全：只绑定局域网口、只读、不含密钥；不要让公网访问。
+Security: bind LAN-only, read-only, never expose unauthenticated to public internet.
 """
 from __future__ import annotations
 

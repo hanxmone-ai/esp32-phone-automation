@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""分块备份 ESP32 的 4MB Flash（CH340 整片读取不稳定时的替代方案）。
+"""Chunked 4MB ESP32 flash backup helper (fallback when full CH340 read drops bytes).
 
-整片 read_flash 在 CH340 + macOS 上会在 60–70% 处丢字节；分块读取可以绕开
-长传输的累积错误。每块先按 256KB 读，失败则退到 4×64KB；全部成功才输出备份。
+Reads each 256KB block with up to 3 retries and falls back to 4x64KB sub-blocks on error.
 
-  python3 scripts/phone/backup_flash.py --port /dev/cu.usbserial-10
+  python3 tools/backup_flash.py --port /dev/cu.usbserial-10
 """
 from __future__ import annotations
 
@@ -23,14 +22,11 @@ ATTEMPTS = 3
 
 
 def esptool_path() -> str:
-    here = os.path.dirname(os.path.abspath(__file__))
-    candidate = os.path.abspath(os.path.join(
-        here, "../../hardware/esp32-phone-agent/vendor/esp32-android-agent/.venv/bin/esptool"))
-    return candidate if os.path.exists(candidate) else "esptool"
+    return os.environ.get("ESPTOOL_BIN") or "esptool"
 
 
 def read_range(port: str, offset: int, size: int, path: str, baud: int) -> bytes | None:
-    # ROM loader（--no-stub）在 CH340 上比 stub 稳定：实测同样区间 stub 丢字节、no-stub 通过
+    # ROM loader (--no-stub) is more reliable on CH340 adapters than stub mode
     cmd = [esptool_path(), "--port", port, "--baud", str(baud), "--no-stub",
            "read_flash", hex(offset), hex(size), path]
     out = subprocess.run(cmd, capture_output=True, text=True, timeout=150)
@@ -49,7 +45,7 @@ def read_block(port: str, offset: int, baud: int, tmpdir: str) -> bytes | None:
         if data:
             return data
         time.sleep(1)
-    print(f"  {hex(offset)} 退到 4×64KB", flush=True)
+    print(f"  {hex(offset)} falling back to 4x64KB", flush=True)
     parts = []
     for sub in range(4):
         off = offset + sub * SMALL

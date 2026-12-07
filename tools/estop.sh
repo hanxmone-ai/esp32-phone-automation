@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一键急停：释放 HID 输入并终止当前任务（等价于网页上的红色按钮）
+# Emergency stop: release HID inputs and cancel the active automation task
 set -euo pipefail
 BASE="${WORKBENCH_BASE:-http://127.0.0.1:8890}"
 CSRF=$(curl -s -m 5 "$BASE/api/session" | python3 -c 'import sys,json;print(json.load(sys.stdin)["csrf"])')

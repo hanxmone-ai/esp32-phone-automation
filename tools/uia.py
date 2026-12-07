@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
-"""基于 uiautomator 的控件级手机自动化（不依赖视觉模型，快且稳）。
+"""UI-hierarchy Android automation using uiautomator (deterministic, zero-vision).
 
-思路：`adb shell uiautomator dump` 拿到控件树 → 按文字/资源 id 找到节点 →
-取 bounds 中心 → `adb shell input tap`。适合"路径固定"的重复流程。
+Flow: `adb shell uiautomator dump` -> match node by text or resource-id ->
+compute bounds center -> `adb shell input tap`. Ideal for fixed UI paths.
 
-  python3 scripts/phone/uia.py dump                 # 打印可点击控件的文字与坐标
-  python3 scripts/phone/uia.py tap "Settings"       # 按文字点击
-  python3 scripts/phone/uia.py tap-id com.android.settings:id/search
-  python3 scripts/phone/uia.py wait "Network" 10    # 等待文字出现
-  python3 scripts/phone/uia.py shot /tmp/x.png
-
-注意：这是 ADB 输入，App 可以检测；板子到货后同一套流程改走 ESP32 BLE HID。
+  python3 tools/uia.py dump                 # print clickable nodes & coordinates
+  python3 tools/uia.py tap "Settings"       # tap by text or content-desc
+  python3 tools/uia.py tap-id com.android.settings:id/search
+  python3 tools/uia.py wait "Network" 10    # wait for text to appear
+  python3 tools/uia.py shot /tmp/x.png
 """
 from __future__ import annotations
 

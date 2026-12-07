@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
-"""用 JSON 描述一条手机操作流程，逐步执行（ADB 控件级，不依赖视觉模型）。
+"""Execute a JSON-defined Android UI automation flow step by step (ADB UI hierarchy).
 
-  python3 scripts/phone/flow.py flows/about_tablet.json
+  python3 tools/flow.py flows/check-settings.json
 
-流程格式：
+Format:
 [
   {"op": "home"},
   {"op": "start", "action": "android.settings.SETTINGS"},
-  {"op": "tap_text", "text": "关于"},
+  {"op": "tap_text", "text": "About"},
   {"op": "wait", "sec": 2},
-  {"op": "shot", "path": "artifacts/phone/about.png"},
-  {"op": "ask", "prompt": "这是什么页面？"}
+  {"op": "shot", "path": "./screen.png"}
 ]
 
-支持的 op：home / start / tap_text / tap_id / swipe / key / wait / shot / ask / assert_text
+Supported ops: home / start / tap_text / tap_id / swipe / key / wait / shot / ask / assert_text
 """
 from __future__ import annotations
 
@@ -36,13 +35,13 @@ def run_step(step: dict) -> None:
     elif op == "tap_text":
         node = uia.find(text=step["text"], timeout=step.get("timeout", 8))
         if not node:
-            raise SystemExit(f'找不到文字：{step["text"]}')
+            raise SystemExit(f'Text not found: {step["text"]}')
         uia.tap(node["x"], node["y"])
         print(f'  tap "{step["text"]}" @ {node["x"]},{node["y"]}')
     elif op == "tap_id":
         node = uia.find(rid=step["rid"], timeout=step.get("timeout", 8))
         if not node:
-            raise SystemExit(f'找不到控件：{step["rid"]}')
+            raise SystemExit(f'Widget ID not found: {step["rid"]}')
         uia.tap(node["x"], node["y"])
     elif op == "swipe":
         uia.swipe(step["x1"], step["y1"], step["x2"], step["y2"], step.get("ms", 300))

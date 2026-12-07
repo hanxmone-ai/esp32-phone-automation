@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""esp32-android-agent 工作台的极简命令行客户端。
+"""Minimal CLI client for the esp32-android-agent local workbench.
 
-用法：
-  python3 scripts/phone/workbench.py status
-  python3 scripts/phone/workbench.py devices
-  python3 scripts/phone/workbench.py select <serial>
-  python3 scripts/phone/workbench.py frame --out /tmp/screen.png
-  python3 scripts/phone/workbench.py tap 500 500
-  python3 scripts/phone/workbench.py swipe 500 800 500 200 300
-  python3 scripts/phone/workbench.py key enter
-  python3 scripts/phone/workbench.py text "hello"
-  python3 scripts/phone/workbench.py stop
-  python3 scripts/phone/workbench.py task "打开设置，报告 Wi-Fi 是否开启"
+Usage:
+  python3 tools/workbench.py status
+  python3 tools/workbench.py devices
+  python3 tools/workbench.py select <serial>
+  python3 tools/workbench.py frame --out /tmp/screen.png
+  python3 tools/workbench.py tap 500 500
+  python3 tools/workbench.py swipe 500 800 500 200 300
+  python3 tools/workbench.py key enter
+  python3 tools/workbench.py text "hello"
+  python3 tools/workbench.py stop
+  python3 tools/workbench.py task "Open Settings and check Wi-Fi status"
 
-坐标一律是 0-1000 的归一化值（与 BLE 固件协议一致），不是像素。
+All coordinates use normalized 0-1000 values matching the BLE firmware protocol (not pixels).
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ _csrf: str | None = None
 
 
 def csrf() -> str:
-    """工作台对写操作要求 x-agent-csrf，令牌从 /api/session 取。"""
+    """Fetch the x-agent-csrf token required for write operations from /api/session."""
     global _csrf
     if _csrf is None:
         with urllib.request.urlopen(BASE + "/api/session", timeout=5) as resp:
