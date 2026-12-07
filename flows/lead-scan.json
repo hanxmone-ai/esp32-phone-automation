@@ -1,0 +1,4 @@
+[
+  {"op": "shot", "path": "artifacts/inbox.png"},
+  {"op": "ask", "image": "artifacts/inbox.png", "prompt": "List each sender and message as JSON array."}
+]

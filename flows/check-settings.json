@@ -1,0 +1,6 @@
+[
+  {"op": "start", "action": "android.settings.SETTINGS"},
+  {"op": "wait", "sec": 2},
+  {"op": "shot", "path": "artifacts/settings.png"},
+  {"op": "ask", "image": "artifacts/settings.png", "prompt": "What settings page is open? Answer in one line."}
+]

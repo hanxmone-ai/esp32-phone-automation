@@ -1,0 +1,8 @@
+.DS_Store
+.pio/
+firmware/src/config.h
+*.bin
+*.csv
+__pycache__/
+*.pyc
+.venv/
