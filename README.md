@@ -5,6 +5,9 @@ A DIY kit that turns an ESP32 into a **physical control layer for your own phone
 ## What you get
 
 - `firmware/` — compiled ESP32 firmware (BLE HID keyboard + mouse, plus 0.96" OLED status screen) and full source
+- `firmware-s3-otg/` — **ESP32-S3 native USB-OTG build**: the board enumerates as the phone's own
+  multi-touch screen + keyboard, so taps are pixel-exact with no BLE pairing and no ADB for input.
+  See [`firmware-s3-otg/README.md`](firmware-s3-otg/README.md)
 - `tools/` — host-side Python scripts (screenshot, tap, type, UI automation, flow runner, screenshot-to-CSV lead extraction)
 - `tools/workbench.py` and `tools/estop.sh` are optional: they talk to the free open-source android_agent workbench, which is not bundled
 - `docs/` — wiring, flashing, quick start, troubleshooting, limitations
@@ -31,6 +34,9 @@ A DIY kit that turns an ESP32 into a **physical control layer for your own phone
 ## Important limitations (read before buying)
 
 - **Android + BLE keyboard does not work on some vendor ROMs.** Tested devices (Smartisan OS 7 / Android 9 and Lenovo ZUI / Android 16) connect and pair but never subscribe to HID reports. Use ADB for Android.
+  If you need clean touch input on Android, use `firmware-s3-otg/` instead: it skips BLE entirely and
+  presents a native USB multi-touch digitizer, which Android maps to `mode - direct` (pixel-exact taps,
+  no cursor). That build is what solved this limitation for us.
 - **iPhone works over BLE** (keyboard verified; pointer appears with AssistiveTouch).
 - One board runs one firmware: the included build does BLE + display together.
 - The status screen needs a small HTTP endpoint on your computer (included).
