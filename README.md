@@ -2,6 +2,13 @@
 
 A DIY kit that turns an ESP32 into a **physical control layer for your own phone** plus a **live status display** for your AI workstation.
 
+## Free vs Packaged Kit
+
+| Option | What you get | Best for |
+| --- | --- | --- |
+| **This repo (free)** | Firmware source, PlatformIO config, `firmware-s3-otg/` direct-touch driver, core Python CLI tools (`uia.py`, `flow.py`, `status_server.py`), and quick-start docs. | Makers and engineers self-assembling and debugging their own rig. |
+| **[MCPmarket Packaged Kit ($19 one-time)](https://mcpmarket.com/tools/skills/mp-android-esp32-automation-kit-09bc26e4)** | Production playbook covering Flutter `&#10;` / `\u200b` sanitization & sibling retargeting, ADBKeyboard multi-language/UTF-8 & custom numeric keypad scripts, ESP32-S3 USB-OTG + BLE `0.88–0.94` calibration SOPs, vendor ROM matrix + 30 days of setup support (`hanxmone@gmail.com`). | Teams wanting tested edge-case playbooks and 30-day setup help. |
+
 ## What you get
 
 - `firmware/` — compiled ESP32 firmware (BLE HID keyboard + mouse, plus 0.96" OLED status screen) and full source
@@ -31,9 +38,9 @@ A DIY kit that turns an ESP32 into a **physical control layer for your own phone
 4. On your computer: `python3 tools/status_server.py --port 8899`, then open `http://<your-ip>:8899/status`.
 5. The OLED cycles three pages every 21 seconds: live status (10 s), AI router calls and latency (8 s), and an animated smiley (3 s).
 
-## Important limitations (read before buying)
+## Important hardware & OS limitations
 
-- **Android + BLE keyboard does not work on some vendor ROMs.** Tested devices (Smartisan OS 7 / Android 9 and Lenovo ZUI / Android 16) connect and pair but never subscribe to HID reports. Use ADB for Android.
+- **Android + BLE keyboard does not work on some vendor ROMs.** Some heavily customized OEM Android skins (tested on Android 9 and Android 16 vendor ROMs) connect and pair but never subscribe to HID reports. Use ADB for Android.
   If you need clean touch input on Android, use `firmware-s3-otg/` instead: it skips BLE entirely and
   presents a native USB multi-touch digitizer, which Android maps to `mode - direct` (pixel-exact taps,
   no cursor). That build is what solved this limitation for us.

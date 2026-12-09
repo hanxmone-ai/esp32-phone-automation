@@ -18,7 +18,7 @@ description: Production Android, Flutter UI, and ESP32 HID automation guide cove
 4. **Fail fast — never brute-force coordinates**:
    - If two consecutive taps fail to trigger the expected state transition, halt and re-dump the semantic tree rather than corrupting form fields.
 
-## Reliable Unicode & CJK Input (ADBKeyboard)
+## Reliable Multi-Language & UTF-8 Input (ADBKeyboard)
 
 ```bash
 # 1) Verify and activate ADBKeyboard IME (most silent failures stem from system IME resets)
@@ -28,7 +28,7 @@ adb shell ime set    com.android.adbkeyboard/.AdbIME
 # 2) Tap target field and verify soft keyboard visibility
 adb shell dumpsys input_method | grep mInputShown   # must be true
 
-# 3) Inject Base64 UTF-8 payload (safe for quotes, newlines, CJK, and emoji)
+# 3) Inject Base64 UTF-8 payload (safe for English spaces/quotes, newlines, accented Latin, emoji, and international scripts)
 B64=$(base64 -w0 /path/to/text.txt)
 adb shell am broadcast -a ADB_INPUT_B64 --es msg "$B64"
 ```

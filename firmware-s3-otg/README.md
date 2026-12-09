@@ -105,7 +105,7 @@ Host, port, serial device and ADB target are all env-configurable
 
 ## Limitations
 
-- ASCII keyboard only — for CJK input you need an IME bridge on the phone side.
+- ASCII keyboard only — for multi-language UTF-8 input (spaces/symbols, accented Latin, emoji, non-Latin scripts) you need an IME bridge such as ADBKeyBoard on the phone side.
 - `scroll` is a drag gesture; apps that distinguish wheel events won't treat it as one.
 - No multi-touch >1 simultaneous contact yet: the report descriptor is there, the
   gesture layer only emits single-finger paths.
