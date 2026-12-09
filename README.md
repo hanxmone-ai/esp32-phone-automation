@@ -8,6 +8,7 @@ A DIY kit that turns an ESP32 into a **physical control layer for your own phone
 | --- | --- | --- |
 | **This repo (free)** | Firmware source, PlatformIO config, `firmware-s3-otg/` direct-touch driver, core Python CLI tools (`uia.py`, `flow.py`, `status_server.py`), and quick-start docs. | Makers and engineers self-assembling and debugging their own rig. |
 | **[MCPmarket Packaged Kit ($19 one-time)](https://mcpmarket.com/tools/skills/mp-android-esp32-automation-kit-09bc26e4)** | Production playbook covering Flutter `&#10;` / `\u200b` sanitization & sibling retargeting, ADBKeyboard multi-language/UTF-8 & custom numeric keypad scripts, ESP32-S3 USB-OTG + BLE `0.88–0.94` calibration SOPs, vendor ROM matrix + 30 days of setup support (`hanxmone@gmail.com`). | Teams wanting tested edge-case playbooks and 30-day setup help. |
+| **[Direct Checkout ($19 one-time)](https://buy.polar.sh/polar_cl_kzLGF25YaALcTOtahn6JmyrFFcD4K2mHC1c4J02X7OL)** | Same Packaged Kit v0.0.3 + 30-day setup support (`support@byteautoai.site`), instant download via [Byte Auto LLC](https://byteautoai.site/). | Direct purchase with VAT/sales-tax invoice via Polar. |
 
 ## What you get
 
